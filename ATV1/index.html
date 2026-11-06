@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igor Vinicius · Página inicial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+  <!-- Semana 4: marcação semântica (header, nav, main, section, footer) +
+       cores do Design System aplicadas via var() -->
+  <header class="cabecalho">
+    <h1>Igor Vinicius</h1>
+    <p>Aluno de ADS · IFRN</p>
+
+    <!-- navegação por links âncora, dentro da mesma página (Semana 3) -->
+    <nav aria-label="Seções da página">
+      <ul class="menu-principal">
+        <li><a href="index.html" target="_blank" id="atual">Inicio</a></li>
+        <li><a href="sobre.html" target="_blank">Sobre</a></li>
+        <li><a href="disciplinas.html" target="_blank">Disciplinas</a></li>
+        <li><a href="contato.html" target="_blank">Contato</a></li>
+        <li><a href="galeria.html" target="_blank">Galeria</a></li>
+        <li><a href="horarios.html" target="_blank">Horários</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+
+    <section id="sobre" class="secao">
+      <h2>Sobre mim</h2>
+      <p>Sou aluno de ADS do IFRN campus Pau dos Ferros, programo em Python e C++, experiencia em tecnologias como AWS, Docker, CSS, HTML, Git, GitHub e Linux.</p>
+    </section>
+
+    <section id="disciplinas" class="secao">
+      <h2 ;">Disciplinas</h2>
+
+      <article class="cartao">
+        <h3>Web Design</h3>
+        <p>60 horas, divididas em duas etapas: Design e HTML, depois CSS e Projeto Final — sempre fechando cada bloco com prática aplicada.</p>
+      </article>
+
+      <article class="cartao">
+        <h3>Design System das aulas</h3>
+        <p>Paleta de cores, tipografia e componentes definidos uma única vez e reaproveitados em todos os slides e materiais da disciplina.</p>
+      </article>
+    </section>
+
+    <section id="contato" class="secao">
+      <h2>Contato</h2>
+      <p>Ficou com alguma dúvida sobre a disciplina? Envie uma mensagem.</p>
+      <a class="botao" href="mailto:ciro.moura@ifrn.edu.br">Enviar e-mail</a>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Aluno Igor Vinicius.</p>
+  </footer>
+
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 10 · Responsividade</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- NAVBAR com position: sticky — fica grudada no topo ao rolar a página -->
+  <header class="navbar">
+    <a class="marca" href="#inicio">Ciro Moura</a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#inicio" aria-current="page">Início</a></li>
+        <li><a href="#passos">Passos</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- HERO com display: flex e flex-direction: row (texto e imagem lado a lado) -->
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <h1>Responsividade com Flexbox e Grid</h1>
+        <p>Mesmo exemplo da aula 9, agora com media queries: o layout muda conforme a largura da tela.</p>
+        <p class="dica"><code>.hero { display: flex; flex-direction: row; }</code></p>
+        <a class="botao" href="#cards">Ver os cards</a>
+      </div>
+      <div class="hero-imagem" aria-hidden="true">position<br>+<br>flex</div>
+    </section>
+
+    <!-- PASSOS com flex-direction: column (itens empilhados verticalmente) -->
+    <section id="passos" class="secao">
+      <h2>Passos (flex-direction: column)</h2>
+      <ol class="passos">
+        <li class="passo">
+          <span class="numero">1</span>
+          <div>
+            <h3>Posicione</h3>
+            <p>Use <code>position: sticky</code> na navbar e <code>position: fixed</code> no botão de topo.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <span class="numero">2</span>
+          <div>
+            <h3>Alinhe</h3>
+            <p>Use <code>justify-content</code> e <code>align-items</code> para distribuir os itens.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <span class="numero">3</span>
+          <div>
+            <h3>Organize</h3>
+            <p>Use <code>display: grid</code> para a grade de cards abaixo.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CARDS com display: grid e três colunas -->
+    <section id="cards" class="secao">
+      <h2>Cards (display: grid)</h2>
+      <div class="grade">
+        <article class="card"><h3>Card 1</h3><p>Conteúdo de exemplo do primeiro cartão.</p></article>
+        <article class="card"><h3>Card 2</h3><p>Conteúdo de exemplo do segundo cartão.</p></article>
+        <article class="card"><h3>Card 3</h3><p>Conteúdo de exemplo do terceiro cartão.</p></article>
+        <article class="card"><h3>Card 4</h3><p>Conteúdo de exemplo do quarto cartão.</p></article>
+        <article class="card"><h3>Card 5</h3><p>Conteúdo de exemplo do quinto cartão.</p></article>
+        <article class="card"><h3>Card 6</h3><p>Conteúdo de exemplo do sexto cartão.</p></article>
+      </div>
+    </section>
+
+    <section id="contato" class="secao">
+      <h2>Contato</h2>
+      <p>Dúvidas sobre a aula? Fale comigo pelo fórum da disciplina.</p>
+    </section>
+
+  </main>
+
+  <!-- BOTÃO FIXED: fica sempre no mesmo lugar da janela, mesmo com a rolagem -->
+  <a class="botao-fixo" href="#inicio" aria-label="Voltar ao topo">
+    <span aria-hidden="true">↑</span><span class="texto-botao">Voltar ao topo</span>
+  </a>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Ciro Moura — material de apoio, disciplina de Web Design (IFRN).</p>
+  </footer>
+
+</body>
+</html>
