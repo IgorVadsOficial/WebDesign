@@ -1,6 +1,10 @@
 body {
   font-family: Arial, Helvetica, sans-serif;
   margin: 0px;
+
+  code {
+    color: purple;
+  }
 }
 
 .navbar {
@@ -8,7 +12,7 @@ body {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem;
+  padding: 16px;
   background-color: rebeccapurple;
 }
 
@@ -32,22 +36,108 @@ body {
   list-style: none;
 }
 
-.grade{display: grid;
-grid-template-columns: 1fr 1fr 1fr;
-gap: 40px;
-margin: 20px 40px;;
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:20px;
+  margin: 20px 40px;
 
-h3{color: blue;}}
+  h3 {
+    color: purple;
+  }
+}
 
-.card{border: 1px solid black;
-padding-left: 20px;
-padding-bottom: 20px;
-padding-right: 5px;
-padding-top: 10px;
-border-radius: 10px;}
+.card {
+  border: 1px solid black;
+  padding-left: 20px;
+  padding-bottom: 20px;
+  padding-right: 5px;
+  padding-top: 10px;
+  border-radius: 10px;
+}
 
-#cards{h2{padding-left: 39px;}}
+#cards {
+  h2 {
+    padding-left: 39px;
+  }
+}
 
-.hero-texto{h1{padding: 10px 40px;}
-p{width: 140px;
-height: 140px;}}
+.hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-texto {
+  h1 {
+    padding: 10px 0;
+    margin-bottom: 5px;
+  }
+
+  p {
+    width: 560px;
+    height: 30px;
+    margin-bottom: 5px;
+  }
+
+  display: flex;
+  width: fit-content;
+  margin-inline: 400px 50px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.botao {
+  background-color: purple;
+  color: white;
+  text-decoration: none;
+  border: 20px solid purple;
+  border-radius: 15px;
+}
+
+.hero-imagem {
+  border-style: solid;
+  border-color: purple;
+  border-width: 50px 150px;
+  background-color: purple;
+  color: white;
+  border-radius: 20px;
+  margin-right: 360px;
+  text-align: center;
+}
+
+#passos {
+  .passos {
+    text-decoration: none;
+    list-style: none;
+  }
+
+  h2 {
+    margin-left: 40px;
+  }
+
+  .passo {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    border: 1px solid black;
+    margin-bottom: 10px;
+    padding: 25px;
+    border-radius: 10px;
+    margin-right: 40px;
+
+    h3{margin-top: 6px;}
+  }
+
+  .numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: orange;
+    border: 10px solid orange;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+  }
+}
