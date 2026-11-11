@@ -1,19 +1,38 @@
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  margin: 0px;
+:root {
+  --cor-primaria: #4076ff;
+  --cor-texto: #20283a;
+  --cor-fundo: #f5f7fc;
+  --cor-superficie: #ffffff;
+  --largura-conteudo: 72rem;
+}
 
-  code {
-    color: #4076ff;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
 
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem;
-  background-color: #4076ff;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--cor-primaria);
+  box-shadow: 0 2px 12px rgb(22 46 100 / 18%);
 }
 
 .navbar a {
@@ -21,25 +40,259 @@ body {
   text-decoration: none;
 }
 
-.menu a[aria-current="page"] {
-  border-bottom: 3px solid yellow;
-  border-radius: 2px;
+.marca {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .menu {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 30px;
+  gap: 0.25rem 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.menu a {
+  display: inline-block;
+  font-size: 0.875rem;
+}
+
+.menu a[aria-current="page"] {
+  border-bottom: 3px solid #ffdf57;
+  border-radius: 2px;
+}
+
+.conteudo {
+  width: min(100% - 2rem, var(--largura-conteudo));
+  margin-inline: auto;
+  padding-bottom: 2rem;
+}
+
 .hero {
   display: flex;
-  flex-direction: row;
-  margin-inline: 400px 30px;
-  text-align: center;
+  flex-direction: column;
   align-items: center;
+  gap: 2rem;
+  padding-block: 3rem;
+  text-align: center;
 }
+
+.hero-texto,
+.hero-imagem {
+  min-width: 0;
+}
+
+.hero-texto {
+  flex: 1;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 1rem + 3vw, 3rem);
+  line-height: 1.15;
+}
+
+.hero p {
+  margin: 0.75rem 0;
+}
+
+.dica {
+  color: #53617a;
+}
+
+.botao {
+  display: inline-block;
+  margin-top: 0.75rem;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  background-color: var(--cor-primaria);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.botao:hover {
+  background-color: #285bd6;
+  transform: translateY(-2px);
+}
+
+.hero-imagem {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  min-height: 13rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #4076ff, #8cb4ff);
+  color: white;
+  font-size: clamp(1.5rem, 1rem + 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 1rem 2rem rgb(42 83 171 / 18%);
+}
+
+.secao {
+  padding-block: 2rem;
+  scroll-margin-top: 5rem;
+}
+
+.secao h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.75rem;
+}
+
+.passos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  background-color: var(--cor-superficie);
+  box-shadow: 0 4px 16px rgb(32 40 58 / 7%);
+}
+
+.numero {
+  display: grid;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--cor-primaria);
+  color: white;
+  font-weight: 700;
+}
+
+.passo h3,
+.passo p {
+  margin: 0;
+}
+
+.passo p {
+  color: #53617a;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  min-width: 0;
+  border: 1px solid #e2e8f4;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  background-color: var(--cor-superficie);
+  box-shadow: 0 4px 16px rgb(32 40 58 / 6%);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  color: var(--cor-primaria);
+}
+
+.card p {
+  margin: 0;
+}
+
+.botao-fixo {
+  position: fixed;
+  z-index: 20;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--cor-primaria);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgb(22 46 100 / 24%);
+}
+
+.botao-fixo > span:first-child {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.texto-botao {
+  display: inline;
+}
+
+.rodape {
+  padding: 1.5rem 1rem 4.5rem;
+  color: #53617a;
+  text-align: center;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  .navbar {
+    padding-inline: 1.5rem;
+  }
+
+  .menu {
+    gap: 1rem;
+  }
+
+  .menu a {
+    font-size: 1rem;
+  }
+
+  .hero {
+    padding-block: 4rem;
+  }
+
+  .passo {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .passo {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .rodape {
+    padding-bottom: 1.5rem;
+  }
+}
+
+/*
+O clamp usa um mínimo (1.6rem), um tamanho fluido (1rem + 3vw)
+e um máximo (3rem), mantendo o título legível sem crescer demais.
+
+auto-fit cria automaticamente tantas colunas quantas couberem; minmax
+garante o mínimo de 16rem por card e distribui o espaço restante.
+Assim, a grade se adapta à largura disponível sem media queries próprias.
+*/
