@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atividade 1 · Responsividade</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <!--
+    ==========================================================================
+    ATIVIDADE 1 — RESPONSIVIDADE (aula 14)
+    ==========================================================================
+    Você NÃO precisa mexer neste HTML. Todo o trabalho é escrever o CSS
+    no arquivo css/estilo.css (ele já está ligado a esta página).
+
+    Como testar:
+      - Abra index.html no navegador.
+      - Aperte F12 e depois o ícone de celular (Ctrl+Shift+M) para ver
+        a página em telas pequenas.
+      - Arraste a janela para ver as mudanças em 600px, 768px e 960px.
+
+    Regras gerais:
+      - Escreva em mobile-first: a regra base é do celular e os min-width
+        adicionam o que muda em telas maiores.
+      - Não use style="" no HTML. Tudo deve estar no CSS.
+      - Não deve haver rolagem horizontal em nenhuma largura.
+
+    ---------- TAREFAS FÁCEIS ----------
+    T1. Cores: em :root, crie a variável --cor-primaria (use #4076FF) e
+        use-a no fundo do .navbar e do .botao.
+    T2. Navbar: no .navbar, use position: sticky; top: 0; e display: flex
+        com justify-content: space-between e align-items: center.
+    T3. Botão fixo (.botao-fixo): use position: fixed; bottom: 1.5rem;
+        right: 1.5rem; deixe-o redondo (border-radius: 50%) com
+        width e height de 56px. Esconda o texto com display: none
+        na classe .texto-botao.
+
+    ---------- TAREFAS MÉDIAS ----------
+    T4. Hero: no celular, .hero em flex-direction: column. A partir de
+        768px, use flex-direction: row (texto e imagem lado a lado).
+    T5. Passos: no celular, cada .passo em column. A partir de 768px,
+        volte para row (número e texto lado a lado).
+    T6. Cards: .grade com 1 coluna no celular, 2 colunas a partir de
+        600px e 3 colunas a partir de 960px (use repeat(2, 1fr) e
+        repeat(3, 1fr)).
+
+    ---------- TAREFAS DIFÍCEIS ----------
+    T7. Botão fixo responsivo: no celular ele deve ser uma barra de
+        largura total embaixo da tela (left: 0; right: 0; bottom: 0;
+        height: 52px). A partir de 768px, vire uma pílula no canto com
+        texto visível (border-radius: 999px; largura automática).
+        Dica: as duas formas podem ficar em regras separadas.
+    T8. Título fluido: no h1, use font-size: clamp(1.6rem, 1rem + 3vw, 3rem).
+        Explique, em um comentário no CSS, o que cada valor do clamp faz.
+    T9. Desafio: troque as três media queries de .grade por uma única
+        regra: grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        e confira se a página continua correta em 360px, 768px e 1280px.
+        Escreva no CSS por que essa versão dispensa media queries.
+
+    ---------- ENTREGA ----------
+    Checklist antes de enviar:
+      [ ] T1 a T9 feitas (ou as que você conseguir, dizendo quais faltam)
+      [ ] Sem rolagem horizontal em 360px
+      [ ] Navbar fica grudada ao rolar a página
+      [ ] Botão fixo muda de forma em 768px
+      [ ] Comentário explicando o clamp (T8)
+    ==========================================================================
+  -->
+
+    <header class="navbar">
+      <a class="marca" href="#inicio">Ciro Moura</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="#inicio" aria-current="page">Início</a></li>
+          <li><a href="#passos">Passos</a></li>
+          <li><a href="#cards">Cards</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="conteudo">
+      <section id="inicio" class="hero">
+        <div class="hero-texto">
+          <h1>Minha primeira página responsiva</h1>
+          <p>Esta página foi montada só com HTML. O estilo é todo seu.</p>
+          <p class="dica">
+            Dica: teste a página reduzindo a largura da janela.
+          </p>
+          <a class="botao" href="#cards">Ver os cards</a>
+        </div>
+        <div class="hero-imagem" aria-hidden="true">responsivo</div>
+      </section>
+
+      <section id="passos" class="secao">
+        <h2>Passos</h2>
+        <ol class="passos">
+          <li class="passo">
+            <span class="numero">1</span>
+            <div>
+              <h3>Posicione</h3>
+              <p>Navbar sticky e botão fixed.</p>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="numero">2</span>
+            <div>
+              <h3>Alinhe</h3>
+              <p>Use justify-content e align-items.</p>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="numero">3</span>
+            <div>
+              <h3>Adapte</h3>
+              <p>Use media queries para mudar o layout.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="cards" class="secao">
+        <h2>Cards</h2>
+        <div class="grade">
+          <article class="card">
+            <h3>Card 1</h3>
+            <p>Conteúdo de exemplo.</p>
+          </article>
+          <article class="card">
+            <h3>Card 2</h3>
+            <p>Conteúdo de exemplo.</p>
+          </article>
+          <article class="card">
+            <h3>Card 3</h3>
+            <p>Conteúdo de exemplo.</p>
+          </article>
+          <article class="card">
+            <h3>Card 4</h3>
+            <p>Conteúdo de exemplo.</p>
+          </article>
+          <article class="card">
+            <h3>Card 5</h3>
+            <p>Conteúdo de exemplo.</p>
+          </article>
+          <article class="card">
+            <h3>Card 6</h3>
+            <p>Conteúdo de exemplo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contato" class="secao">
+        <h2>Contato</h2>
+        <p>Dúvidas? Fale comigo pelo fórum da disciplina.</p>
+      </section>
+    </main>
+
+    <a class="botao-fixo" href="#inicio" aria-label="Voltar ao topo">
+      <span aria-hidden="true">↑</span
+      ><span class="texto-botao">Voltar ao topo</span>
+    </a>
+
+    <footer class="rodape">
+      <p>&copy; 2026 Ciro Moura — Web Design (IFRN).</p>
+    </footer>
+  </body>
+</html>
