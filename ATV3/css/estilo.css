@@ -22,7 +22,7 @@ body {
 }
 
 .menu a[aria-current="page"] {
-  border-bottom: 3px solid yellow;
+  border-bottom: 3px solid orange;
   border-radius: 2px;
 }
 
@@ -142,4 +142,48 @@ body {
     height: 20px;
     border-radius: 50%;
   }
+}
+
+#contato {
+  margin: 40px;
+  border: 1px solid black;
+  text-align: center;
+  border-radius: 12px;
+  padding: 20px;
+  background-color: #f8f4fc;
+}
+
+#contato h2 {
+  margin: 0 0 10px;
+  color: purple;
+}
+
+#contato p {
+  margin: 0;
+}
+
+.botao-fixo {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  border: 2px solid orange;
+  border-radius: 20px;
+  padding: 10px;
+  background-color: orange;
+  color: white;
+  text-decoration: none;
+}
+
+.botao-fixo > span:first-child {
+  margin-right: 8px;
+}
+
+.rodape {
+  padding: 24px 24px 96px;
+  color: #5b5263;
+  text-align: center;
+}
+
+.rodape p {
+  margin: 0;
 }
