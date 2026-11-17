@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atividade de JavaScript · Página interativa</title>
+
+    <!--
+  ============================================================================
+  ATIVIDADE DE JAVASCRIPT — PÁGINA INTERATIVA E RESPONSIVA
+  Disciplina de Autoria Web · Prof. Ciro Moura · IFRN
+  ============================================================================
+  Este arquivo único tem HTML, CSS e JavaScript. A página já funciona,
+  mas está incompleta. Seu trabalho é fazer as TRÊS TAREFAS abaixo.
+  Procure no arquivo os comentários marcados com "TAREFA".
+
+  COMO TRABALHAR
+    1. Abra este arquivo no VS Code e no navegador (botão direito > Abrir com).
+    2. A cada mudança, salve (Ctrl+S) e atualize o navegador (F5).
+    3. Abra o Console (F12) para ver erros em vermelho.
+    4. Para testar telas pequenas: F12, depois o ícone de celular (Ctrl+Shift+M).
+    5. Não apague os comentários "TAREFA": eles ajudam na correção.
+
+  ----------------------------------------------------------------------------
+  TAREFA 1 — COMPLETAR A RESPONSIVIDADE (CSS)
+  ----------------------------------------------------------------------------
+  A página já tem duas regras responsivas prontas (navbar e grade de cards em
+  2 colunas). Complete o restante, escrevendo em mobile-first (min-width):
+    1.A  Hero: a partir de 768px, texto e imagem lado a lado (flex-direction: row).
+    1.B  Cards: a partir de 960px, a grade passa a ter 3 colunas.
+    1.C  Formulário: a partir de 768px, os campos Nome e E-mail ficam lado a lado
+         (grid com 2 colunas) e a mensagem ocupa as duas colunas.
+    1.D  Rodapé: a partir de 768px, os 3 blocos ficam em 3 colunas (grid).
+    1.E  Título do hero fluido: font-size com clamp(1.8rem, 1rem + 3vw, 3rem).
+  Dicas: veja no CSS os blocos "TAREFA 1.A" a "1.E".
+  Pesquise:
+    Media queries ....... https://www.w3schools.com/css/css_rwd_mediaqueries.asp
+    Viewport ............ https://www.w3schools.com/css/css_rwd_viewport.asp
+    Flexbox ............. https://www.w3schools.com/css/css_flexbox.asp
+    Grid ................ https://www.w3schools.com/css/css_grid.asp
+    Função clamp() ...... https://www.w3schools.com/cssref/func_clamp.php
+
+  ----------------------------------------------------------------------------
+  TAREFA 2 — TEMA CLARO E ESCURO (CSS + JavaScript)
+  ----------------------------------------------------------------------------
+  O botão do tema já está na navbar (id="btnTema"), mas ainda não faz nada.
+    2.A  No CSS, complete o bloco "body.escuro" trocando as variáveis de cor
+         (--bg, --surface, --text, --muted, --primary, --border).
+    2.B  No JavaScript, escute o clique no botão e use
+         document.body.classList.toggle("escuro") para alternar o tema.
+    2.C  Troque o texto do botão: "🌙 Escuro" no tema claro e
+         "☀️ Claro" no tema escuro (use textContent).
+    2.D  (Desafio) Salve a escolha com localStorage e leia-a ao carregar
+         a página, para o tema continuar igual depois de atualizar.
+  Pesquise:
+    Variáveis CSS ....... https://www.w3schools.com/css/css3_variables.asp
+    Modo escuro ......... https://www.w3schools.com/howto/howto_js_toggle_dark_mode.asp
+    Alternar classe ..... https://www.w3schools.com/howto/howto_js_toggle_class.asp
+    classList ........... https://www.w3schools.com/jsref/prop_element_classlist.asp
+    addEventListener .... https://www.w3schools.com/js/js_htmldom_eventlistener.asp
+    textContent ......... https://www.w3schools.com/jsref/prop_node_textcontent.asp
+    localStorage ........ https://www.w3schools.com/jsref/prop_win_localstorage.asp
+
+  ----------------------------------------------------------------------------
+  TAREFA 3 — FINALIZAR A VALIDAÇÃO DO FORMULÁRIO (JavaScript)
+  ----------------------------------------------------------------------------
+  O campo Nome já é validado (exige no mínimo 3 letras). Use-o como modelo.
+    3.A  Complete validarEmail(): o e-mail não pode ser vazio e precisa conter
+         "@" e ".". Mostre a mensagem em #erro-email.
+    3.B  Complete validarMensagem(): precisa ter no mínimo 10 caracteres
+         (ignore espaços nas pontas com trim()). Mensagem em #erro-mensagem.
+    3.C  No evento "submit", chame as TRÊS validações. O formulário só é
+         "enviado" (mensagem de sucesso) se todas forem verdadeiras.
+    3.D  (Desafio) Valide também enquanto a pessoa digita ou sai do campo,
+         usando os eventos "input" ou "blur" nos campos e-mail e mensagem.
+  Pesquise:
+    Validação em JS ..... https://www.w3schools.com/js/js_validation.asp
+    Eventos ............. https://www.w3schools.com/js/js_events.asp
+    preventDefault ...... https://www.w3schools.com/jsref/event_preventdefault.asp
+    trim() .............. https://www.w3schools.com/jsref/jsref_trim_string.asp
+    includes() .......... https://www.w3schools.com/jsref/jsref_includes.asp
+    length .............. https://www.w3schools.com/jsref/jsref_length_string.asp
+    if / else ........... https://www.w3schools.com/js/js_if_else.asp
+
+  ----------------------------------------------------------------------------
+  CHECKLIST DE ENTREGA
+  ----------------------------------------------------------------------------
+    [ ] Hero lado a lado em 768px+ e cards em 3 colunas em 960px+
+    [ ] Formulário e rodapé responsivos
+    [ ] Botão de tema alterna claro e escuro (e o texto do botão muda)
+    [ ] E-mail e mensagem validados, com mensagens de erro visíveis
+    [ ] Nenhuma rolagem horizontal em 360px
+    [ ] Console (F12) sem erros em vermelho
+  ============================================================================
+  -->
+
+    <style>
+      /* ==================================================================
+       VARIÁVEIS DE COR — tema claro (padrão)
+       ================================================================== */
+      :root {
+        --bg: #ffffff;
+        --surface: #f4f6fb;
+        --text: #131722;
+        --muted: #4b5263;
+        --primary: #2c5ae0;
+        --primary-contrast: #ffffff;
+        --border: #d5dae5;
+        --error: #b3261e;
+        --success: #1f7a45;
+        --radius: 0.75rem;
+        --gap: 1.5rem;
+      }
+
+      /* TAREFA 2.A — complete o tema escuro.
+       Troque as variáveis abaixo quando o body tiver a classe "escuro".
+       Sugestão de cores (ajuste se quiser, mantendo bom contraste):
+         --bg: #0F1420;       --surface: #1A2132;   --text: #EEF1F8;
+         --muted: #A9B2C6;    --primary: #7AA2FF;   --border: #2E3850;
+       Também escolha --primary-contrast com contraste bom sobre --primary. */
+      body.escuro {
+        --bg: #0f1420;
+        --surface: #1a2132;
+        --text: #eef1f8;
+        --muted: #a9b2c6;
+        --primary: #7aa2ff;
+        --primary-contrast: #0f1420;
+        --border: #2e3850;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        margin: 0 0 0.6rem;
+      }
+      p {
+        margin: 0 0 1rem;
+        color: var(--muted);
+      }
+      a {
+        color: var(--primary);
+      }
+      img,
+      svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      .secao {
+        padding: 3rem 0;
+      }
+      .secao h2 {
+        font-size: 1.6rem;
+      }
+
+      .botao {
+        display: inline-block;
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+        text-decoration: none;
+        background: var(--primary);
+        color: var(--primary-contrast);
+        padding: 0.7rem 1.3rem;
+        border-radius: 0.5rem;
+      }
+      .botao:hover {
+        filter: brightness(1.1);
+      }
+      .botao:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      /* ==================================================================
+       NAVBAR — já responsiva (pronta)
+       Celular: marca em cima, menu embaixo. 768px+: lado a lado.
+       ================================================================== */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .navbar .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+      }
+      .marca {
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .menu a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .menu a:hover {
+        color: var(--primary);
+      }
+      .btn-tema {
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        background: transparent;
+        color: var(--text);
+        border: 1.5px solid var(--border);
+        border-radius: 999px;
+        padding: 0.3rem 0.9rem;
+      }
+      .btn-tema:hover {
+        border-color: var(--primary);
+      }
+
+      @media (min-width: 768px) {
+        .navbar .container {
+          flex-direction: row;
+          justify-content: space-between;
+        }
+      }
+
+      /* ==================================================================
+       HERO — no celular, texto em cima e imagem embaixo
+       ================================================================== */
+      .hero-conteudo {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap);
+        align-items: center;
+      }
+
+      @media (min-width: 768px) {
+        .hero-conteudo {
+          flex-direction: row;
+        }
+      }
+
+      .hero-texto {
+        flex: 1 1 0;
+      }
+      .hero-imagem {
+        flex: 1 1 0;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+      .hero-imagem svg {
+        width: 100%;
+        max-width: 22rem;
+      }
+
+      /* TAREFA 1.E — título fluido: descomente e complete.
+       Use: font-size: clamp(1.8rem, 1rem + 3vw, 3rem);
+    .hero h1 { ... } */
+      .hero h1 {
+        font-size: clamp(1.8rem, 1rem + 3vw, 3rem);
+      }
+
+      /* TAREFA 1.A — a partir de 768px, texto e imagem lado a lado.
+       Escreva uma media query (min-width: 768px) para .hero-conteudo com:
+         flex-direction: row;
+         e align-items: center;
+       Dica: https://www.w3schools.com/css/css_rwd_mediaqueries.asp */
+
+      /* ==================================================================
+       CARDS — 1 coluna no celular; 2 colunas a partir de 600px (pronto)
+       ================================================================== */
+      .grade {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--gap);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.4rem;
+      }
+      .card h3 {
+        color: var(--primary);
+      }
+      .card p {
+        margin: 0;
+      }
+      .card .icone {
+        font-size: 1.8rem;
+      }
+
+      @media (min-width: 600px) {
+        .grade {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 900px) {
+        .grade {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      /* TAREFA 1.B — a partir de 960px, a grade tem 3 colunas.
+       Escreva a media query (min-width: 960px) com:
+         .grade { grid-template-columns: repeat(3, 1fr); } */
+
+      /* ==================================================================
+       FORMULÁRIO — uma coluna no celular
+       ================================================================== */
+      .form {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.4rem;
+      }
+
+      @media (min-width: 768px) {
+        .form {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .campo-largo {
+          grid-column: 1 / -1;
+        }
+      }
+
+      .campo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .campo label {
+        font-weight: 600;
+      }
+      .campo input,
+      .campo textarea {
+        font: inherit;
+        color: var(--text);
+        background: var(--bg);
+        border: 1.5px solid var(--border);
+        border-radius: 0.5rem;
+        padding: 0.6rem 0.8rem;
+        width: 100%;
+      }
+      .campo textarea {
+        min-height: 7rem;
+        resize: vertical;
+      }
+      .campo.invalido input,
+      .campo.invalido textarea {
+        border-color: var(--error);
+      }
+      .campo.valido input,
+      .campo.valido textarea {
+        border-color: var(--success);
+      }
+      .erro {
+        color: var(--error);
+        font-size: 0.9rem;
+        min-height: 1.2em;
+      }
+      .status {
+        margin: 0;
+        font-weight: 700;
+        color: var(--success);
+        min-height: 1.4em;
+      }
+
+      /* TAREFA 1.C — a partir de 768px, Nome e E-mail lado a lado.
+       Escreva a media query (min-width: 768px) com:
+         .form { grid-template-columns: 1fr 1fr; }
+         .campo-largo { grid-column: 1 / -1; }   (mensagem e botão ocupam as 2 colunas)
+       Dica: https://www.w3schools.com/css/css_grid.asp */
+
+      /* ==================================================================
+       RODAPÉ — 1 coluna no celular
+       ================================================================== */
+      .rodape {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 2rem 0 1.5rem;
+      }
+      .rodape-grade {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .rodape-grade {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .rodape h3 {
+        font-size: 1.05rem;
+      }
+      .rodape p {
+        margin: 0;
+      }
+      .copy {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+      }
+
+      /* TAREFA 1.D — a partir de 768px, o rodapé tem 3 colunas.
+       Escreva a media query (min-width: 768px) com:
+         .rodape-grade { grid-template-columns: repeat(3, 1fr); } */
+    </style>
+  </head>
+  <body>
+    <!-- ====================== NAVBAR ====================== -->
+    <header class="navbar">
+      <div class="container">
+        <a class="marca" href="#inicio">MeuSite</a>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <!-- TAREFA 2: este botão ainda não faz nada. Faça-o alternar o tema. -->
+            <li>
+              <button
+                type="button"
+                class="btn-tema"
+                id="btnTema"
+                aria-label="Alternar tema claro e escuro"
+              >
+                🌙 Escuro
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ====================== HERO ====================== -->
+      <section class="secao hero" id="inicio">
+        <div class="container hero-conteudo">
+          <div class="hero-texto">
+            <h1>Criamos páginas rápidas, bonitas e responsivas</h1>
+            <p>
+              Uma página para praticar HTML, CSS e JavaScript: layout adaptável,
+              tema claro e escuro e formulário validado.
+            </p>
+            <a class="botao" href="#contato">Fale com a gente</a>
+          </div>
+          <div class="hero-imagem" aria-hidden="true">
+            <svg
+              viewBox="0 0 320 240"
+              role="img"
+              aria-label="Ilustração de uma página web"
+            >
+              <rect
+                x="20"
+                y="20"
+                width="280"
+                height="200"
+                rx="14"
+                fill="var(--surface)"
+                stroke="var(--border)"
+                stroke-width="3"
+              />
+              <rect
+                x="20"
+                y="20"
+                width="280"
+                height="34"
+                rx="14"
+                fill="var(--primary)"
+              />
+              <circle cx="42" cy="37" r="6" fill="var(--primary-contrast)" />
+              <circle
+                cx="62"
+                cy="37"
+                r="6"
+                fill="var(--primary-contrast)"
+                opacity="0.7"
+              />
+              <rect
+                x="40"
+                y="76"
+                width="130"
+                height="14"
+                rx="7"
+                fill="var(--primary)"
+              />
+              <rect
+                x="40"
+                y="100"
+                width="190"
+                height="10"
+                rx="5"
+                fill="var(--border)"
+              />
+              <rect
+                x="40"
+                y="118"
+                width="160"
+                height="10"
+                rx="5"
+                fill="var(--border)"
+              />
+              <rect
+                x="40"
+                y="150"
+                width="70"
+                height="52"
+                rx="8"
+                fill="var(--primary)"
+                opacity="0.85"
+              />
+              <rect
+                x="124"
+                y="150"
+                width="70"
+                height="52"
+                rx="8"
+                fill="var(--primary)"
+                opacity="0.55"
+              />
+              <rect
+                x="208"
+                y="150"
+                width="70"
+                height="52"
+                rx="8"
+                fill="var(--primary)"
+                opacity="0.3"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== CARDS ====================== -->
+      <section class="secao" id="servicos">
+        <div class="container">
+          <h2>Nossos serviços</h2>
+          <div class="grade">
+            <article class="card">
+              <div class="icone" aria-hidden="true">🎨</div>
+              <h3>Design</h3>
+              <p>Identidade visual e interfaces pensadas para quem usa.</p>
+            </article>
+            <article class="card">
+              <div class="icone" aria-hidden="true">📱</div>
+              <h3>Responsivo</h3>
+              <p>Layouts que se adaptam a celular, tablet e computador.</p>
+            </article>
+            <article class="card">
+              <div class="icone" aria-hidden="true">⚡</div>
+              <h3>Desempenho</h3>
+              <p>Páginas leves, que abrem rápido em qualquer conexão.</p>
+            </article>
+            <article class="card">
+              <div class="icone" aria-hidden="true">♿</div>
+              <h3>Acessibilidade</h3>
+              <p>
+                Contraste, foco visível e textos claros para todas as pessoas.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icone" aria-hidden="true">🧩</div>
+              <h3>Componentes</h3>
+              <p>Menus, cards e formulários reutilizáveis.</p>
+            </article>
+            <article class="card">
+              <div class="icone" aria-hidden="true">🛠️</div>
+              <h3>Suporte</h3>
+              <p>Ajustes e melhorias depois da entrega.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== FORMULÁRIO ====================== -->
+      <section class="secao" id="contato">
+        <div class="container">
+          <h2>Fale conosco</h2>
+          <p>
+            Preencha os campos. O nome já é validado; falta validar o e-mail e a
+            mensagem (Tarefa 3).
+          </p>
+
+          <!-- novalidate: desliga a validação padrão do navegador para o JavaScript decidir -->
+          <form class="form" id="formContato" novalidate>
+            <div class="campo" id="campo-nome">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" />
+              <span class="erro" id="erro-nome" role="alert"></span>
+            </div>
+
+            <div class="campo" id="campo-email">
+              <label for="email">E-mail</label>
+              <input type="text" id="email" name="email" autocomplete="email" />
+              <span class="erro" id="erro-email" role="alert"></span>
+            </div>
+
+            <div class="campo campo-largo" id="campo-mensagem">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem"></textarea>
+              <span class="erro" id="erro-mensagem" role="alert"></span>
+            </div>
+
+            <div class="campo-largo">
+              <button type="submit" class="botao">Enviar mensagem</button>
+            </div>
+            <p class="status campo-largo" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================== RODAPÉ ====================== -->
+    <footer class="rodape">
+      <div class="container">
+        <div class="rodape-grade">
+          <div>
+            <h3>MeuSite</h3>
+            <p>Atividade prática de HTML, CSS e JavaScript.</p>
+          </div>
+          <div>
+            <h3>Contato</h3>
+            <p>contato@exemplo.com</p>
+          </div>
+          <div>
+            <h3>Curso</h3>
+            <p>Autoria Web · IFRN</p>
+          </div>
+        </div>
+        <p class="copy">&copy; 2026 MeuSite. Material de estudo.</p>
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+
+      /* ==================================================================
+       FUNÇÕES AUXILIARES (prontas — use nas validações)
+       ================================================================== */
+
+      // Mostra uma mensagem de erro perto do campo e pinta a borda de vermelho.
+      function mostrarErro(idCampo, idErro, mensagem) {
+        document.getElementById(idErro).textContent = mensagem;
+        var campo = document.getElementById(idCampo);
+        campo.classList.add("invalido");
+        campo.classList.remove("valido");
+      }
+
+      // Limpa o erro e pinta a borda de verde.
+      function limparErro(idCampo, idErro) {
+        document.getElementById(idErro).textContent = "";
+        var campo = document.getElementById(idCampo);
+        campo.classList.remove("invalido");
+        campo.classList.add("valido");
+      }
+
+      /* ==================================================================
+       VALIDAÇÃO DO NOME (PRONTA — use como modelo)
+       Regra: no mínimo 3 letras, ignorando espaços nas pontas.
+       Devolve true se estiver certo e false se houver erro.
+       ================================================================== */
+      function validarNome() {
+        var nome = document.getElementById("nome").value.trim();
+        if (nome.length < 3) {
+          mostrarErro(
+            "campo-nome",
+            "erro-nome",
+            "O nome precisa ter pelo menos 3 letras.",
+          );
+          return false;
+        }
+        limparErro("campo-nome", "erro-nome");
+        return true;
+      }
+
+      /* ==================================================================
+       TAREFA 3.A — VALIDAÇÃO DO E-MAIL
+       Regras: não pode ser vazio e precisa conter "@" e ".".
+       Siga o modelo de validarNome():
+         1) pegue o valor: document.getElementById("email").value.trim()
+         2) se estiver vazio, mostrarErro("campo-email", "erro-email", "...") e return false
+         3) se não incluir "@" ou ".", mostre outro erro e return false
+            (use email.includes("@") — veja jsref_includes.asp)
+         4) senão, limparErro("campo-email", "erro-email") e return true
+       ================================================================== */
+      function validarEmail() {
+        var email = document.getElementById("email").value.trim();
+
+        if (email.length === 0) {
+          mostrarErro(
+            "campo-email",
+            "erro-email",
+            "O e-mail não pode estar vazio.",
+          );
+          return false;
+        }
+
+        if (!email.includes("@") || !email.includes(".")) {
+          mostrarErro(
+            "campo-email",
+            "erro-email",
+            "Digite um e-mail válido.",
+          );
+          return false;
+        }
+
+        limparErro("campo-email", "erro-email");
+        return true;
+      }
+
+      /* ==================================================================
+       TAREFA 3.B — VALIDAÇÃO DA MENSAGEM
+       Regra: no mínimo 10 caracteres (use trim() para ignorar espaços).
+       Mensagem de erro no elemento #erro-mensagem (campo-mensagem).
+       ================================================================== */
+      function validarMensagem() {
+        var mensagem = document
+          .getElementById("mensagem")
+          .value.trim();
+
+        if (mensagem.length < 10) {
+          mostrarErro(
+            "campo-mensagem",
+            "erro-mensagem",
+            "A mensagem precisa ter pelo menos 10 caracteres.",
+          );
+          return false;
+        }
+
+        limparErro("campo-mensagem", "erro-mensagem");
+        return true;
+      }
+
+      /* ==================================================================
+       ENVIO DO FORMULÁRIO
+       preventDefault() impede o navegador de enviar/recarregar a página
+       para que o JavaScript valide antes.
+       ================================================================== */
+      var form = document.getElementById("formContato");
+      var statusForm = document.getElementById("formStatus");
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        statusForm.textContent = "";
+
+        var nomeOk = validarNome();
+        var emailOk = validarEmail();
+        var mensagemOk = validarMensagem();
+        var tudoCerto = nomeOk && emailOk && mensagemOk;
+
+        if (tudoCerto) {
+          statusForm.textContent =
+            "Mensagem enviada com sucesso! Obrigado pelo contato.";
+          form.reset();
+          // remove as bordas verdes depois de limpar o formulário
+          document.querySelectorAll(".campo").forEach(function (c) {
+            c.classList.remove("valido");
+          });
+        }
+      });
+
+      // O nome já é validado quando a pessoa sai do campo (evento "blur").
+      document.getElementById("nome").addEventListener("blur", validarNome);
+
+      document.getElementById("email").addEventListener("blur", validarEmail);
+      document
+        .getElementById("mensagem")
+        .addEventListener("input", validarMensagem);
+
+      /* ==================================================================
+       TAREFA 2 — TEMA CLARO E ESCURO
+       ================================================================== */
+      var btnTema = document.getElementById("btnTema");
+
+      function atualizarBotaoTema() {
+        var escuro = document.body.classList.contains("escuro");
+        btnTema.textContent = escuro ? "☀️ Claro" : "🌙 Escuro";
+        btnTema.setAttribute("aria-pressed", escuro ? "true" : "false");
+      }
+
+      if (localStorage.getItem("tema") === "escuro") {
+        document.body.classList.add("escuro");
+      }
+      atualizarBotaoTema();
+
+      btnTema.addEventListener("click", function () {
+        document.body.classList.toggle("escuro");
+        var escuro = document.body.classList.contains("escuro");
+        localStorage.setItem("tema", escuro ? "escuro" : "claro");
+        atualizarBotaoTema();
+      });
+    </script>
+  </body>
+</html>

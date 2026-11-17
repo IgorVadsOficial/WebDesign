@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body class="claro" id="conteudo">
+    <style>
+        #modal{
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 140px;
+            width: 240px;
+            background-color: #fff;
+            color: #131313;
+            border: 1px solid #2f9e41;
+            border-radius: 24px;
+            padding: 24px;
+            z-index: 99;
+        }
+
+        .ocultar{
+            display: none;
+        }
+
+        .claro{
+            background-color: white;
+        }
+
+        .escuro{
+            background-color: black;
+        }
+    </style>
+    <div>
+        <h3>Postagem do Ciro</h3>
+        <p>Gostei muito desta aula!</p>
+        <button id="curtir">👍 Curtir (0)</button>
+    </div>
+
+    <div id="modal">
+        Você ganhou!
+        <button id="fechar">Fechar</button>
+    </div>
+
+    <br>
+
+    <button id="tema">Trocar tema</button>
+    <script>
+        let curtidas = 0;
+        const botao = document.getElementById("curtir");
+        botao.addEventListener("click", function(){
+            curtidas = curtidas + 1;
+            console.log("clicou");
+            botao.textContent = "👍 Curtir(" + curtidas + ")";
+        });
+        /*
+        addEventListener(o que vai escutar, função)
+        */
+       document.getElementById("fechar").addEventListener("click", function(){
+            document.getElementById("modal").classList.toggle("ocultar");
+       })
+
+       document.getElementById("tema").addEventListener("click", function(){
+            document.getElementById("conteudo").classList.toggle("escuro");
+            document.getElementById("conteudo").classList.toggle("claro");
+       })
+    </script>
+</body>
+</html>
