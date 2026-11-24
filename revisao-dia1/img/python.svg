@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img" aria-labelledby="titulo">
+  <title id="titulo">Linguagem Python</title>
+  <rect width="300" height="150" rx="12" fill="#f4f1f7"/>
+  <path d="M150 25h-48c-24 0-24 24-24 24v18h72v10H78c-24 0-24 24-24 24v0c0 24 24 24 24 24h24V95h48V49c0-24-24-24-24-24z" fill="#5a2780"/>
+  <circle cx="116" cy="43" r="5" fill="#fff"/>
+  <path d="M150 125h48c24 0 24-24 24-24V83h-72V73h72c24 0 24-24 24-24v0c0-24-24-24-24-24h-24v30h-48v46c0 24 24 24 24 24z" fill="#2f6b3a"/>
+  <circle cx="184" cy="107" r="5" fill="#fff"/>
+</svg>
