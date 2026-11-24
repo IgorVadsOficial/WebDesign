@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img" aria-labelledby="titulo">
+  <title id="titulo">Desenvolvimento Web</title>
+  <rect width="300" height="150" rx="12" fill="#f4f1f7"/>
+  <rect x="35" y="20" width="230" height="110" rx="8" fill="#fff" stroke="#5a2780" stroke-width="6"/>
+  <rect x="35" y="20" width="230" height="24" rx="8" fill="#5a2780"/>
+  <circle cx="53" cy="32" r="4" fill="#fff"/>
+  <circle cx="68" cy="32" r="4" fill="#fff"/>
+  <path d="M75 68l-18 18 18 18M225 68l18 18-18 18M174 62l-48 48" fill="none" stroke="#2f6b3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
