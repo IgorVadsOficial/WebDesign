@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição - Semana de Tecnologia</title>
+    <link rel="stylesheet" href="css/estilo.css">
+  </head>
+  <body id="topo">
+    <div class="pagina">
+      <header>
+        <h1>Semana de Tecnologia do IFRN Pau dos Ferros</h1>
+        <button class="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navegacao">☰</button>
+        <nav id="navegacao" aria-label="Navegação principal">
+          <ul class="menu">
+            <li><a href="index.html#programacao">Programação</a></li>
+            <li><a href="index.html#palestrantes">Palestrantes</a></li>
+            <li><a href="inscricao.html" aria-current="page">Inscrição</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <button class="btn-tema" type="button" aria-pressed="false">Modo escuro</button>
+      </header>
+
+      <main>
+      <section>
+        <h2>Inscrição</h2>
+        <form action="#" method="post">
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required minlength="3">
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone">
+          </div>
+
+          <div class="campo">
+            <label for="curso">Curso</label>
+            <select id="curso" name="curso">
+              <option value="">Selecione</option>
+              <option value="info">Informática</option>
+              <option value="eletronica">Eletrônica</option>
+              <option value="outro">Outro curso</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Turno</legend>
+            <input type="radio" id="manha" name="turno" value="manha">
+            <label for="manha">Manhã</label>
+            <input type="radio" id="tarde" name="turno" value="tarde">
+            <label for="tarde">Tarde</label>
+            <input type="radio" id="noite" name="turno" value="noite">
+            <label for="noite">Noite</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Oficinas de interesse</legend>
+            <input type="checkbox" id="web" name="oficina" value="web">
+            <label for="web">Web</label>
+            <input type="checkbox" id="python" name="oficina" value="python">
+            <label for="python">Python</label>
+            <input type="checkbox" id="robotica" name="oficina" value="robotica">
+            <label for="robotica">Robótica</label>
+          </fieldset>
+
+          <div class="campo">
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="5"></textarea>
+          </div>
+
+          <button type="submit">Enviar inscrição</button>
+        </form>
+      </section>
+      </main>
+
+      <aside>
+        <h2>Avisos</h2>
+        <ul>
+          <li>Leve documento com foto.</li>
+          <li>Chegue com 15 minutos de antecedência.</li>
+          <li>As vagas são limitadas.</li>
+        </ul>
+      </aside>
+
+      <footer id="contato">
+        <p>Contato: <a href="mailto:eventos@escolar.ifrn.edu.br">eventos@escolar.ifrn.edu.br</a></p>
+        <nav class="redes" aria-label="Redes sociais">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+        </nav>
+        <a class="voltar-topo" href="#topo" aria-label="Voltar ao topo">↑</a>
+      </footer>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
